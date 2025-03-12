@@ -34,7 +34,9 @@ public final class Post implements Parcelable {
     private boolean promozionale;
 
     //Costruttori
-    public Post(){}
+    public Post(){
+        this.id = "";
+    }
     /**
      * Copy constructor
      * */
