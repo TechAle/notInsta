@@ -10,9 +10,6 @@ import androidx.annotation.NonNull;
 import com.example.mobileproject.models.Users.Users;
 import com.example.mobileproject.service.StoreAPIService;
 import com.example.mobileproject.utils.ServiceLocator;
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
@@ -134,34 +131,31 @@ public final class FirestoreUserRemoteSource extends GeneralUserRemoteSource{
         db.collection("utenti")
                 .document(uid)
                 .get()
-                .addOnSuccessListener(new OnSuccessListener<DocumentSnapshot>() {
-            @Override
-            public void onSuccess(DocumentSnapshot documentSnapshot) {
-                if (documentSnapshot.exists()) {
-                    c.onSuccessFromRemoteDatabase(user);
-                } else {
-                    Map<String, Object> documentFields = new HashMap<>();
-                    documentFields.put("email", user.getEmail());
-                    documentFields.put("cognome", user.getCognome());
-                    documentFields.put("nome", user.getNome());
-                    documentFields.put("dataNascita", user.getDataNascita());
-                    documentFields.put("descrizione", user.getDescrizione());
-                    documentFields.put("followers", user.getFollowers());
-                    documentFields.put("following", user.getFollowing());
-                    documentFields.put("tags", user.getTags());
-                    documentFields.put("username", user.getUsername());
-                    db.collection("utenti").document(uid)
-                            .set(documentFields)
-                            .addOnCompleteListener(task -> {
-                                if (task.isSuccessful()) {
-                                    c.onSuccessFromRemoteDatabase(user);
-                                } else {
-                                    c.onFailureFromRemoteDatabase("Errore creating user");
-                                }
-                            });
-                }
-            }
-        }).addOnFailureListener(e -> {
+                .addOnSuccessListener(documentSnapshot -> {
+                    if (documentSnapshot.exists()) {
+                        c.onSuccessFromRemoteDatabase(user);
+                    } else {
+                        Map<String, Object> documentFields = new HashMap<>();
+                        documentFields.put("email", user.getEmail());
+                        documentFields.put("cognome", user.getCognome());
+                        documentFields.put("nome", user.getNome());
+                        documentFields.put("dataNascita", user.getDataNascita());
+                        documentFields.put("descrizione", user.getDescrizione());
+                        documentFields.put("followers", user.getFollowers());
+                        documentFields.put("following", user.getFollowing());
+                        documentFields.put("tags", user.getTags());
+                        documentFields.put("username", user.getUsername());
+                        db.collection("utenti").document(uid)
+                                .set(documentFields)
+                                .addOnCompleteListener(task -> {
+                                    if (task.isSuccessful()) {
+                                        c.onSuccessFromRemoteDatabase(user);
+                                    } else {
+                                        c.onFailureFromRemoteDatabase("Errore creating user");
+                                    }
+                                });
+                    }
+                }).addOnFailureListener(e -> {
                 c.onFailureFromRemoteDatabase(e.getLocalizedMessage());
         });
     }
@@ -174,12 +168,9 @@ public final class FirestoreUserRemoteSource extends GeneralUserRemoteSource{
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
 
         user.delete()
-                .addOnCompleteListener(new OnCompleteListener<Void>() {
-                    @Override
-                    public void onComplete(@NonNull Task<Void> task) {
-                        if (task.isSuccessful()) {
-                            Log.d("TAG", "User account deleted.");
-                        }
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        Log.d("TAG", "User account deleted.");
                     }
                 });
     }
@@ -241,7 +232,7 @@ public final class FirestoreUserRemoteSource extends GeneralUserRemoteSource{
                         if(o == null){
                             m.put("tags", null);
                         } else {
-                            m.put("tags", (List<String>) o);
+                            m.put("tags", o);
                         }
                         c.onSuccessFromRemoteDatabase2(new Users(m, firebaseAuth.getUid()));
                     } else {

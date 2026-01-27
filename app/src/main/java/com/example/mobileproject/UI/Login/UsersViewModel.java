@@ -1,7 +1,6 @@
 package com.example.mobileproject.UI.Login;
 
 import android.graphics.Bitmap;
-import android.net.Uri;
 import android.content.Context;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
@@ -56,7 +55,7 @@ public final class UsersViewModel extends ViewModel {
         }
         return users;
     }
-    public MutableLiveData<Result> getGoogleUserMutableLiveData(String token) {
+    public MutableLiveData<Result> getUserMutableLiveData(String token) {
         if (users == null) {
             getUserData(token);
         }

@@ -1,7 +1,6 @@
 package com.example.mobileproject.dataLayer.repositories;
 
 import android.graphics.Bitmap;
-import android.net.Uri;
 
 import androidx.lifecycle.MutableLiveData;
 

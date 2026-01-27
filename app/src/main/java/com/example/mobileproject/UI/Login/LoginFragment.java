@@ -1,7 +1,6 @@
 package com.example.mobileproject.UI.Login;
 
 import android.content.Intent;
-import android.credentials.CredentialManager;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -103,7 +102,7 @@ public final class LoginFragment extends Fragment {
                     String idToken = credential.getGoogleIdToken();
                     if (idToken != null) {
                         // Got an ID token from Google. Use it to authenticate with Firebase.
-                        UVM.getGoogleUserMutableLiveData(idToken).observe(getViewLifecycleOwner(), authenticationResult -> {
+                        UVM.getUserMutableLiveData(idToken).observe(getViewLifecycleOwner(), authenticationResult -> {
                             if (authenticationResult.successful()) {
                                 Users user = ((Result.UserResponseSuccessUser) authenticationResult).getData();
                                 saveLoginData(user.getEmail(), null, user.getId());
