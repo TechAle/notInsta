@@ -7,6 +7,7 @@ stack:
   - Java
   - Firebase
   - Gradle
+languages: [Java]
 types: [mobile]
 priority: 3
 status: finished
