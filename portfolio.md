@@ -5,15 +5,9 @@ description: App Android in Java con feed, post, ricerca, profili e impostazioni
 highlight: Progetto universitario · 5 persone
 stack:
   - Java
-  - Android
   - Firebase
-  - Room
-  - Retrofit
-  - WorkManager
-  - Glide
-  - Material Design
   - Gradle
-types: [mobile, frontend, API]
+types: [mobile]
 priority: 3
 status: finished
 ---
