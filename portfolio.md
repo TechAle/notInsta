@@ -9,7 +9,7 @@ stack:
   - Gradle
 languages: [Java]
 types: [mobile]
-priority: 3
+priority: 2
 status: finished
 ---
 
