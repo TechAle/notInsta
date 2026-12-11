@@ -11,6 +11,8 @@ languages: [Java]
 types: [mobile]
 priority: 2
 status: finished
+start_date: 2023-11
+end_date: 2026-01
 ---
 
 ## Contesto
