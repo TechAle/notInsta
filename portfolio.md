@@ -1,19 +1,20 @@
 ---
 name: NotInsta
 tagline: Social fotografico Android, offline-first
-description: App Android in Java con feed, post, ricerca e profili. I post nascono in locale e si sincronizzano con Firebase quando torna la connessione.
-highlight: Progetto universitario · 5 persone
+description: App Android in Java con feed, post, ricerca e profili, sviluppata in cinque. I post nascono in locale e si sincronizzano con Firebase quando torna la connessione, con Room, WorkManager e repository a doppia sorgente.
+highlight: Progetto universitario · 5 persone · offline-first
 stack:
-  - Java
-  - Firebase
-  - Gradle
-languages: [Java]
+  linguaggi: [Java]
+  database: [Firebase]
+  devops: [Gradle]
 types: [mobile]
 priority: 2
 status: finished
 start_date: 2023-11
 end_date: 2024-02
 ---
+
+Un'app che funziona anche senza rete, perché il post nasce in locale e sale su Firebase quando la connessione torna.
 
 ## Contesto
 
